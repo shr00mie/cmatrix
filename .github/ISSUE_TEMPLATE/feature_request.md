@@ -1,20 +1,30 @@
 ---
 name: Feature request
-about: Suggest an idea for this project
+about: Idea for a new capability (read maintainer expectations first)
 title: ''
 labels: Feature
 assignees: ''
 
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Summary
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+<!-- What would you like to see? -->
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+## Why
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+<!-- What problem does this solve? Who benefits? -->
+
+## Maintainer expectations
+
+This project is mainly driven by **bug fixes**, **compatibility**, and **optimization**. **Large or cosmetic feature requests** are unlikely to be implemented unless the idea is **exceptional** and fits the scope of a terminal **cmatrix** fork.
+
+Consider opening a **bug report** instead if something is broken or inconsistent.
+
+## Alternatives
+
+<!-- Workarounds, other tools, or smaller changes that might suffice. -->
+
+## Screenshots / mockups (optional)
+
+<!-- If the idea is visual, sketches or examples help. -->

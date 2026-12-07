@@ -1,26 +1,50 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Something is wrong with build, display, or behavior
 title: ''
 labels: Bug
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+## Screenshots (required)
 
-**To Reproduce**
-Steps to reproduce the behavior:
+<!-- Visual bugs: attach at least one screenshot or short screen recording. Terminal output issues are almost impossible to diagnose without seeing the screen. -->
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+Drag and drop images or paste them here.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+## Operating system
 
- - OS: [e.g. iOS]
- - Version [e.g. 22]
+- **OS:** <!-- e.g. Ubuntu 24.04, macOS 15.3, Windows 11 -->
+- **OS version / build:** <!-- exact version helps -->
 
-**Additional context**
-Add any other context about the problem here.
+## Terminal
+
+- **Terminal app:** <!-- e.g. GNOME Terminal 3.x, Terminal.app, iTerm2, PuTTY, Windows Terminal -->
+- **Font & size:** <!-- e.g. DejaVu Sans Mono 12 — required for rain PUA / `-c` mode -->
+- **Locale / encoding:** <!-- e.g. `echo $LANG` → en_US.UTF-8 -->
+
+## Build environment
+
+<!-- How you built or installed cmatrix -->
+
+- **Source:** <!-- e.g. commit SHA or release tag -->
+- **Compiler / toolchain:** <!-- e.g. clang 17, GCC 14 -->
+- **Notcurses:** <!-- e.g. from distro, version from `pkg-config --modversion notcurses` -->
+- **Install path / PREFIX:** <!-- e.g. `~/.local` -->
+
+```text
+Paste relevant commands and their output if useful (configure, make, errors).
+```
+
+## What happened vs what you expected
+
+**What you did:** <!-- exact command line, flags (e.g. `cmatrix -c -b`), remote vs local -->
+
+**What you saw:** <!-- garbled text, wrong colors, crash, wrong glyphs, etc. -->
+
+**What you expected:**
+
+## Additional context
+
+<!-- SSH hop (e.g. PuTTY → Linux), tmux/screen, Wayland vs X11, anything unusual. -->
