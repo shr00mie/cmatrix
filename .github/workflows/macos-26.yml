@@ -1,0 +1,34 @@
+# Clang + Make + Notcurses — macOS 26 Tahoe
+
+name: macos-26
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+concurrency:
+  group: macos-26-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-26:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build dependencies
+        run: |
+          set -eux
+          eval "$(brew shellenv)"
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install pkgconf notcurses
+          xcrun clang --version
+          pkg-config --print-errors --modversion notcurses
+      - name: Build
+        run: |
+          set -eux
+          eval "$(brew shellenv)"
+          make distclean || true
+          make
+      - name: Version smoke
+        run: ./cmatrix -V
