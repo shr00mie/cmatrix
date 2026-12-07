@@ -23,16 +23,24 @@ cd cmatrix
 
 ## Setup (two steps)
 
+Install and utility scripts live under **`data/scripts/`** (see **`data/scripts/windows/`** for Windows 10/11 per-user font install).
+
 | Script | Role |
 |--------|------|
-| **`./scripts/01_check_install_deps.sh`** | System packages (compilers, Notcurses, etc.). |
-| **`./scripts/02_compile_install_bin.sh`** | **`make`**, then install under **`PREFIX`** (default **`~/.local`**): binary, man page, data, fonts. |
+| **`./data/scripts/01_check_install_deps.sh`** | System packages (compilers, Notcurses, etc.). |
+| **`./data/scripts/02_compile_install_bin.sh`** | Invoked by **`make install`** / **`make uninstall`**; or run directly: **`make`**, then install under **`PREFIX`** (default **`~/.local`**): binary, man page, data, fonts. |
 
 **`sudo`** is only for **step 1** on Ubuntu when **`apt`** runs as a non-root user. **Step 2** / **`make install`** does not need **`sudo`** for a normal **`~/.local`** install. Details, package lists, and edge cases are in the scripts.
 
 ```bash
-./scripts/01_check_install_deps.sh
-./scripts/02_compile_install_bin.sh
+./data/scripts/01_check_install_deps.sh
+make install
+```
+
+To run the install step without **`make`** driving it (still builds via **`make`** inside the script):
+
+```bash
+./data/scripts/02_compile_install_bin.sh
 ```
 
 ## Default paths
@@ -50,7 +58,9 @@ Default **`PREFIX`** is **`~/.local`**.
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-**macOS font helper:** **`$HOME/.local/share/cmatrix/set-terminal-font.sh`** (see also **`data/macos/`**). Use **DejaVu Sans Mono** in the terminal profile for correct glyphs.
+**macOS font helper:** **`$HOME/.local/share/cmatrix/set-terminal-font.sh`** (source in **`data/scripts/macos/set-terminal-font.sh`**). Use **DejaVu Sans Mono** in the terminal profile for correct glyphs.
+
+**Windows:** **`data/scripts/windows/install_dejavu_cmatrix_user_font.ps1`** — copies **`data/fonts/DejaVuSansMono_patched.ttf`** to **`%LOCALAPPDATA%\Microsoft\Windows\Fonts\DejaVuSansMono.ttf`**, adds the matching **HKCU** font registration, and broadcasts **WM_FONTCHANGE** (no elevation; no `make` required). Run with **`powershell -NoProfile -ExecutionPolicy Bypass -File path\to\install_dejavu_cmatrix_user_font.ps1`**, or right-click the script and use **Run with PowerShell**. **`data/scripts/windows/uninstall_dejavu_cmatrix_user_font.ps1`** removes that file, the **HKCU** value, and sends **WM_FONTCHANGE** again.
 
 ## Execution flags overview
 
@@ -93,7 +103,7 @@ Common flags (from `cmatrix -h` / `cmatrix.1`):
 make uninstall
 ```
 
-Uses **`02`** in uninstall mode with your **`PREFIX`** / **`DESTDIR`** (see script).
+Uses **`data/scripts/02_compile_install_bin.sh`** in uninstall mode with your **`PREFIX`** / **`DESTDIR`** (see script).
 
 ## Uninstall helper and optional system-wide font
 
@@ -103,7 +113,7 @@ After **`make install`**, a copy of the uninstall helper lives at:
 
 You can run it directly; **`make uninstall`** also invokes the logic from the repo via the install script.
 
-**`data/fonts/install-dejavu-user-font.sh`** is **not** part of the default two-step flow. Use it only if you want to **replace the distro’s system DejaVu** under **`/usr/share/fonts/...`** (requires **root**). Normal installs use **user fonts** only (**`~/.local/share/fonts/`** on Linux).
+**`data/scripts/install-dejavu-user-font.sh`** is **not** part of the default **`make install`** flow. Use it only if you want to **replace the distro’s system DejaVu** under **`/usr/share/fonts/...`** (requires **root**). Normal installs use **user fonts** only (**`~/.local/share/fonts/`** on Linux).
 
 ## Attribution
 

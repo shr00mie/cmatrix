@@ -11,7 +11,7 @@
 # 2) Ensure the backup directory contains the original DejaVuSansMono.ttf.
 # 3) Overwrite system DejaVuSansMono.ttf (often
 #    /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf on Debian/Ubuntu) with
-#    the patched font from the repo (DejaVuSansMono_patched.ttf beside this script)
+#    the patched font from the repo (data/fonts/DejaVuSansMono_patched.ttf)
 #    or from .../dejavu/DejaVuSansMono.ttf after a system-targeted install.
 # 4) Refresh system font cache (fc-cache).
 # 5) Copy the repo's uninstall script into ~/.local/share/cmatrix/uninstall.sh.
@@ -22,14 +22,19 @@
 # Run this script with root privileges (via sudo) for the system font overwrite.
 #
 # Usage:
-#   install-dejavu-user-font.sh           # full system-wide install (from repo data/fonts/)
+#   install-dejavu-user-font.sh           # full system-wide install (run from repo; font: data/fonts/)
 #   install-dejavu-user-font.sh --backup-only   # only backup system font
 #   install-dejavu-user-font.sh --finalize      # fc-cache + uninstall copy only
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DATA_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+# Repo checkout: this file is at <repo>/data/scripts/… — then ../.. is repo root.
+# Installed copy under PREFIX/share/cmatrix/: not under data/scripts — leave REPO_ROOT empty.
+REPO_ROOT=""
+if [ "$(basename "${SCRIPT_DIR}")" = "scripts" ] && [ "$(basename "$(dirname "${SCRIPT_DIR}")")" = "data" ]; then
+  REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+fi
 
 MODE=full
 case "${1:-}" in
@@ -125,8 +130,8 @@ finalize_install() {
   fi
 
   UNINSTALL_SRC="${SCRIPT_DIR}/uninstall.sh"
-  if [ ! -f "${UNINSTALL_SRC}" ]; then
-    UNINSTALL_SRC="${REPO_DATA_DIR}/uninstall.sh"
+  if [ ! -f "${UNINSTALL_SRC}" ] && [ -n "${REPO_ROOT}" ]; then
+    UNINSTALL_SRC="${REPO_ROOT}/data/scripts/uninstall.sh"
   fi
   UNINSTALL_DEST="${STATE_DIR}/uninstall.sh"
 
@@ -134,7 +139,9 @@ finalize_install() {
     cp -f "${UNINSTALL_SRC}" "${UNINSTALL_DEST}"
     chmod +x "${UNINSTALL_DEST}"
   else
-    echo "Warning: uninstall script not found (tried ${SCRIPT_DIR}/uninstall.sh, ${REPO_DATA_DIR}/uninstall.sh)" >&2
+    _u_msg="${SCRIPT_DIR}/uninstall.sh"
+    [ -n "${REPO_ROOT}" ] && _u_msg="${_u_msg}, ${REPO_ROOT}/data/scripts/uninstall.sh"
+    echo "Warning: uninstall script not found (tried ${_u_msg})" >&2
   fi
 
   echo "Installed CMatrix font patch."
@@ -158,12 +165,17 @@ backup_system_font_if_needed
 
 # Repo only: DejaVuSansMono_patched.ttf. After make install, the patched bytes live as
 # .../dejavu/DejaVuSansMono.ttf (no _patched suffix on disk).
-PATCHED_FONT="${SCRIPT_DIR}/DejaVuSansMono_patched.ttf"
-if [ ! -f "${PATCHED_FONT}" ]; then
+PATCHED_FONT=""
+if [ -n "${REPO_ROOT}" ] && [ -f "${REPO_ROOT}/data/fonts/DejaVuSansMono_patched.ttf" ]; then
+  PATCHED_FONT="${REPO_ROOT}/data/fonts/DejaVuSansMono_patched.ttf"
+fi
+if [ -z "${PATCHED_FONT}" ]; then
   PATCHED_FONT="/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 fi
 if [ ! -f "${PATCHED_FONT}" ]; then
-  echo "Error: patched font not found (tried ${SCRIPT_DIR}/DejaVuSansMono_patched.ttf and /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf)" >&2
+  _p_msg="/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+  [ -n "${REPO_ROOT}" ] && _p_msg="${REPO_ROOT}/data/fonts/DejaVuSansMono_patched.ttf and ${_p_msg}"
+  echo "Error: patched font not found (tried ${_p_msg})" >&2
   exit 1
 fi
 

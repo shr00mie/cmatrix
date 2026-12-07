@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Step 2 of 2: OS-specific build, install binary/man/data, and user fonts (see case on UNAME).
 #
-# - Prerequisite: ./scripts/01_check_install_deps.sh (Ubuntu: apt via sudo when not root).
-# - Invoked by the Makefile as: ./scripts/02_compile_install_bin.sh install|uninstall
+# - Prerequisite: ./data/scripts/01_check_install_deps.sh (Ubuntu: apt via sudo when not root).
+# - Invoked by the Makefile as: ./data/scripts/02_compile_install_bin.sh install|uninstall
 #   with PREFIX and DESTDIR set.
-# - Run directly from repo root: ./scripts/02_compile_install_bin.sh [install|uninstall]
+# - Run directly from repo root: ./data/scripts/02_compile_install_bin.sh [install|uninstall]
 #   Default mode is install (runs `make`, then installs).
 #
 # Honors PREFIX, DESTDIR. Linux and macOS default PREFIX is ~/.local (binary under PREFIX/bin).
@@ -12,8 +12,8 @@
 # Re-runs with sudo when PREFIX/bin is not user-writable. Packaging: DESTDIR skips auto-sudo.
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SCRIPT_SELF="${REPO_ROOT}/scripts/02_compile_install_bin.sh"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+SCRIPT_SELF="${REPO_ROOT}/data/scripts/02_compile_install_bin.sh"
 cd "$REPO_ROOT"
 
 MODE="${1:-install}"
@@ -60,8 +60,8 @@ MAN_DIR="${DESTDIR}${PREFIX}/share/man/man1"
 DATA_DIR="${DESTDIR}${PREFIX}/share/cmatrix"
 LINUX_USER_FONTS="${HOME}/.local/share/fonts"
 PATCHED_FONT="${REPO_ROOT}/data/fonts/DejaVuSansMono_patched.ttf"
-INSTALL_FONT_HELPER="${REPO_ROOT}/data/fonts/install-dejavu-user-font.sh"
-UNINSTALL_SRC="${REPO_ROOT}/data/uninstall.sh"
+INSTALL_FONT_HELPER="${REPO_ROOT}/data/scripts/install-dejavu-user-font.sh"
+UNINSTALL_SRC="${REPO_ROOT}/data/scripts/uninstall.sh"
 
 install_needs_elevation() {
   [ -n "${DESTDIR}" ] && return 1
@@ -183,8 +183,8 @@ do_install() {
     install -m 755 "${UNINSTALL_SRC}" "${DATA_DIR}/uninstall.sh"
     log_info "Installed uninstall.sh → ${DATA_DIR}/"
   fi
-  if [ "${UNAME}" = "Darwin" ] && [ -f "${REPO_ROOT}/data/macos/set-terminal-font.sh" ]; then
-    install -m 755 "${REPO_ROOT}/data/macos/set-terminal-font.sh" "${DATA_DIR}/set-terminal-font.sh"
+  if [ "${UNAME}" = "Darwin" ] && [ -f "${REPO_ROOT}/data/scripts/macos/set-terminal-font.sh" ]; then
+    install -m 755 "${REPO_ROOT}/data/scripts/macos/set-terminal-font.sh" "${DATA_DIR}/set-terminal-font.sh"
     log_info "Installed set-terminal-font.sh → ${DATA_DIR}/"
   fi
   install_data_extras
@@ -243,17 +243,17 @@ do_uninstall() {
 
   case "${UNAME}" in
     Darwin)
-      log_info "Running data/uninstall.sh (user font + common binary paths)"
-      bash "${REPO_ROOT}/data/uninstall.sh"
+      log_info "Running data/scripts/uninstall.sh (user font + common binary paths)"
+      bash "${REPO_ROOT}/data/scripts/uninstall.sh"
       log_info "Removing ${DESTDIR}${PREFIX}/bin/cmatrix if present"
       rm -f "${DESTDIR}${PREFIX}/bin/cmatrix"
       ;;
     Linux)
-      if [ -f "${REPO_ROOT}/data/uninstall.sh" ]; then
-        log_info "Running data/uninstall.sh (user font + common binary paths)"
-        bash "${REPO_ROOT}/data/uninstall.sh" || log_warn "uninstall.sh returned non-zero"
+      if [ -f "${REPO_ROOT}/data/scripts/uninstall.sh" ]; then
+        log_info "Running data/scripts/uninstall.sh (user font + common binary paths)"
+        bash "${REPO_ROOT}/data/scripts/uninstall.sh" || log_warn "uninstall.sh returned non-zero"
       else
-        log_warn "Missing ${REPO_ROOT}/data/uninstall.sh"
+        log_warn "Missing ${REPO_ROOT}/data/scripts/uninstall.sh"
       fi
       log_info "Removing ${DESTDIR}${PREFIX}/bin/cmatrix if present"
       rm -f "${DESTDIR}${PREFIX}/bin/cmatrix"
