@@ -1,6 +1,6 @@
-# Clang + Make + Notcurses — same OS label as runs-on
+# Clang + Make + Notcurses — macOS 26 Tahoe
 
-name: macos-14
+name: macos-26
 
 on:
   push:
@@ -9,20 +9,19 @@ on:
     branches: [ "master" ]
 
 concurrency:
-  group: macos-14-${{ github.ref }}
+  group: macos-26-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  macos-14:
-    runs-on: macos-14
+  macos-26:
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - name: Install build dependencies
         run: |
           set -eux
-          brew update
-          brew install pkgconf notcurses
           eval "$(brew shellenv)"
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install pkgconf notcurses
           xcrun clang --version
           pkg-config --print-errors --modversion notcurses
       - name: Build

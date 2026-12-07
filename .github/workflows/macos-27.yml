@@ -1,6 +1,7 @@
-# Clang + Make + Notcurses — same OS label as runs-on
+# Clang + Make + Notcurses — macOS 27 Golden Gate
+# Hosted label is xcode-27 (macOS 27 base) until GitHub ships macos-27.
 
-name: macos-15
+name: macos-27
 
 on:
   push:
@@ -9,20 +10,19 @@ on:
     branches: [ "master" ]
 
 concurrency:
-  group: macos-15-${{ github.ref }}
+  group: macos-27-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  macos-15:
-    runs-on: macos-15
+  macos-27:
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
       - name: Install build dependencies
         run: |
           set -eux
-          brew update
-          brew install pkgconf notcurses
           eval "$(brew shellenv)"
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install pkgconf notcurses
           xcrun clang --version
           pkg-config --print-errors --modversion notcurses
       - name: Build

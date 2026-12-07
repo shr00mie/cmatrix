@@ -2,8 +2,8 @@
 
 [![ubuntu-22.04](https://github.com/shr00mie/cmatrix/actions/workflows/ubuntu-22.04.yml/badge.svg?branch=master)](https://github.com/shr00mie/cmatrix/actions/workflows/ubuntu-22.04.yml)
 [![ubuntu-24.04](https://github.com/shr00mie/cmatrix/actions/workflows/ubuntu-24.04.yml/badge.svg?branch=master)](https://github.com/shr00mie/cmatrix/actions/workflows/ubuntu-24.04.yml)
-[![macos-14](https://github.com/shr00mie/cmatrix/actions/workflows/macos-14.yml/badge.svg?branch=master)](https://github.com/shr00mie/cmatrix/actions/workflows/macos-14.yml)
-[![macos-15](https://github.com/shr00mie/cmatrix/actions/workflows/macos-15.yml/badge.svg?branch=master)](https://github.com/shr00mie/cmatrix/actions/workflows/macos-15.yml)
+[![macos-26](https://github.com/shr00mie/cmatrix/actions/workflows/macos-26.yml/badge.svg?branch=master)](https://github.com/shr00mie/cmatrix/actions/workflows/macos-26.yml)
+[![macos-27](https://github.com/shr00mie/cmatrix/actions/workflows/macos-27.yml/badge.svg?branch=master)](https://github.com/shr00mie/cmatrix/actions/workflows/macos-27.yml)
 
 Supported on **Ubuntu** (Linux) and **macOS** (Intel and Apple silicon).
 
