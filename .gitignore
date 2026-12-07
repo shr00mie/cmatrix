@@ -101,6 +101,21 @@ cscope.files
 *.swo
 *~
 .cursor/
+.cursorignore
+
+# ---------------------------------------------------------------------------
+# uv (https://docs.astral.sh/uv/) — project metadata + lock (local / not committed)
+# ---------------------------------------------------------------------------
+pyproject.toml
+uv.lock
+.uv/
+.venv/
+
+# uv build / packaging (uv build, editable installs)
+dist/
+wheels/
+*.egg-info/
+.eggs/
 
 # ---------------------------------------------------------------------------
 # OS / misc
@@ -121,6 +136,7 @@ SPECS.md
 data/fonts/backup/
 data/fonts/scripts/
 data/fonts/old/
+dev/
 data/frames/
 backups/
 source-backups/
