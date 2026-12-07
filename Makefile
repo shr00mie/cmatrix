@@ -100,7 +100,7 @@ distclean: clean
 	rm -f config.mk
 
 install: cmatrix
-	PREFIX="$(PREFIX)" DESTDIR="$(DESTDIR)" ./scripts/02_compile_install_bin.sh install
+	PREFIX="$(PREFIX)" DESTDIR="$(DESTDIR)" ./data/scripts/02_compile_install_bin.sh install
 
 uninstall:
-	PREFIX="$(PREFIX)" DESTDIR="$(DESTDIR)" ./scripts/02_compile_install_bin.sh uninstall
+	PREFIX="$(PREFIX)" DESTDIR="$(DESTDIR)" ./data/scripts/02_compile_install_bin.sh uninstall

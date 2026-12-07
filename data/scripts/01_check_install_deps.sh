@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
 # Step 1 of 2: OS detection + system dependencies only (sudo on Ubuntu for apt when not root).
-# Does NOT compile cmatrix or install the binary/fonts — use ./scripts/02_compile_install_bin.sh for that.
+# Does NOT compile cmatrix or install the binary/fonts — use ./data/scripts/02_compile_install_bin.sh for that.
 #
 # Ubuntu: uses sudo with apt when not root (see install_ubuntu).
 # macOS: Homebrew packages; Apple Clang from CLT/Xcode. brew install does not use sudo;
 #   the Homebrew installer may prompt for your password.
 #
 # Step 2 (no sudo): from the repo root run:
-#   ./scripts/02_compile_install_bin.sh
+#   ./data/scripts/02_compile_install_bin.sh
 #
 set -euo pipefail
 
@@ -81,7 +81,7 @@ install_macos() {
   echo ""
   echo "Before running make, ensure brew is on PATH in this terminal (same line as above)."
   echo "Dependency installation complete (macOS)."
-  echo "Next: ./scripts/02_compile_install_bin.sh"
+  echo "Next: ./data/scripts/02_compile_install_bin.sh"
 }
 
 install_ubuntu() {
@@ -123,7 +123,7 @@ install_ubuntu() {
   ${SUDO} apt-get install -y "${PACKAGES[@]}"
 
   echo "Dependency installation complete (Ubuntu)."
-  echo "Next: ./scripts/02_compile_install_bin.sh"
+  echo "Next: ./data/scripts/02_compile_install_bin.sh"
 }
 
 case "${UNAME}" in
